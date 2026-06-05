@@ -1,0 +1,22 @@
+﻿import { Router } from 'express';
+import {
+    registrar,
+    verificarEmail,
+    login,
+    solicitarRecuperacion,
+    verificarTokenReset,
+    restablecerPassword,
+} from './auth.controller';
+
+const router = Router();
+
+router.post('/register',            registrar);
+router.post('/verify-email',        verificarEmail);
+
+router.post('/login',               login);
+
+router.post('/recover',             solicitarRecuperacion);
+router.get('/reset/:token',         verificarTokenReset);
+router.post('/reset',               restablecerPassword);
+
+export default router;
